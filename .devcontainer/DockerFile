@@ -1,0 +1,23 @@
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    clang \
+    clangd \
+    clang-format \
+    cmake \
+    ninja-build \
+    pkg-config \
+    gdb \
+    git \
+    socat \
+    libgpiod-dev \
+    gpiod \
+    kmod \
+    util-linux \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /workspaces 
