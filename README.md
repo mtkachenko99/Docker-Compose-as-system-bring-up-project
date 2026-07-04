@@ -9,10 +9,6 @@ and deterministic replay — integrated with ArduPilot/PX4 **SITL** through MAVL
 > authorization (the C2 safety gate)**, service health, telemetry recording,
 > replay, and deployment supervision.
 
-This repository grew out of a "Homework 12" C2 bring‑up exercise and was expanded,
-per [`embedded_edge_uav_pet_project_architecture.docx`](embedded_edge_uav_pet_project_architecture.docx),
-into a realistic multi‑service edge architecture.
-
 ---
 
 ## 1. Architecture
