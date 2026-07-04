@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "format": "jsonl",
+  "output_dir": "/var/log/c2/recordings",
+  "topics": ["fc/", "mission/", "safety/", "health/", "audit/"],
+  "rotate_mb": 64
+}

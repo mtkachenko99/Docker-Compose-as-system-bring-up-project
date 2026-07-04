@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "evaluate_hz": 5,
+  "services": [
+    { "name": "c2_service",         "class": "critical",  "timeout_ms": 3000 },
+    { "name": "mission_manager",    "class": "important", "timeout_ms": 3000 },
+    { "name": "telemetry_recorder", "class": "optional",  "timeout_ms": 5000 }
+  ]
+}

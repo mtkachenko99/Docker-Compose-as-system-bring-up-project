@@ -18,12 +18,14 @@ RUN wget -qO /tmp/mavsdk-dev.deb \
     && dpkg -i /tmp/mavsdk-dev.deb \
     && rm /tmp/mavsdk-dev.deb
 
+# Контекст збiрки — увесь каталог edge/, щоб c2_service лiнкувався з edge_core.
 WORKDIR /src
 COPY . .
 
-# Заповнити команду CMake-збирання.
+# Збирати лише c2_service (з MAVSDK); юнiт-тести й demo у рантайм-образ не потрiбнi.
 RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
-    && cmake --build build --parallel "$(nproc)"
+        -DEDGE_BUILD_C2=ON -DEDGE_BUILD_TESTS=OFF \
+    && cmake --build build --target c2_service --parallel "$(nproc)"
 
 # Етап 2: запуск
 # Для простоти ДЗ той самий MAVSDK .deb встановлюється i в образ запуску.
@@ -45,7 +47,7 @@ RUN wget -qO /tmp/mavsdk.deb \
 RUN mkdir -p /etc/c2 /var/log/c2
 
 WORKDIR /app
-COPY --from=builder /src/build/c2_service .
+COPY --from=builder /src/build/c2/c2_service .
 
 HEALTHCHECK --interval=5s --timeout=2s --retries=3 \
   CMD test -f /tmp/c2_healthy || exit 1

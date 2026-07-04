@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "profile": "raspberry_pi",
+  "description": "Target deployment on a Raspberry Pi / Jetson class companion computer.",
+  "fc_port": 14551,
+  "command_ttl_ms": 1000,
+  "require_geofence": true
+}

@@ -1,0 +1,51 @@
+name: edge-ci
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  build-and-test:
+    name: Build edge_core + run unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            g++ cmake ninja-build libgtest-dev clang-format
+
+      - name: Configure
+        working-directory: edge
+        run: cmake -S . -B build -G Ninja
+             -DCMAKE_BUILD_TYPE=Release -DEDGE_BUILD_C2=OFF -DEDGE_BUILD_TESTS=ON
+
+      - name: Build
+        working-directory: edge
+        run: cmake --build build
+
+      - name: Unit tests
+        working-directory: edge/build
+        run: ctest --output-on-failure
+
+      - name: Integration smoke (edge_demo)
+        working-directory: edge/build
+        run: ./services/edge_demo /tmp/mission_recording.jsonl
+
+  format:
+    name: clang-format check (advisory)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install clang-format
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends clang-format
+      - name: Check formatting
+        working-directory: edge
+        run: |
+          find core services tests c2/src \
+            \( -name '*.cpp' -o -name '*.hpp' \) -print0 \
+            | xargs -0 clang-format --dry-run

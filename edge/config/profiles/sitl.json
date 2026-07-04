@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "profile": "sitl",
+  "description": "Software-in-the-loop against ArduPilot SITL on the developer host.",
+  "fc_port": 14551,
+  "command_ttl_ms": 2000,
+  "require_geofence": false
+}

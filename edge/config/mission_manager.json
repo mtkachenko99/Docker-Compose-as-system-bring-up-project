@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "tick_hz": 10,
+  "arbitration": {
+    "manual_override_priority": true,
+    "geofence_over_route": true,
+    "failsafe_over_mission": true
+  },
+  "return_home_on_critical_health": true
+}

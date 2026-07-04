@@ -1,5 +1,12 @@
 # Логи C2 мають лишатися на машинi, де запускався compose stack.
 edge/logs/
 
+# Артефакти локальної CMake-збiрки (edge_core / edge_demo / edge_tests).
+build/
+edge/build/
+
+# Записи телеметрiї, згенерованi edge_demo / recorder.
+*.jsonl
+
 # Викладацькi demo-файли та solution code не є частиною student-facing repo.
 _teacher/

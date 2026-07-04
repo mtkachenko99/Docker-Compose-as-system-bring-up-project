@@ -1,0 +1,5 @@
+# Не копiювати у Docker build context локальнi артефакти збiрки та логи.
+build/
+**/build/
+logs/
+*.jsonl

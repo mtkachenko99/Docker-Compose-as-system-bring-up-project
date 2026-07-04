@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "profile": "production_safe",
+  "description": "Conservative production defaults: strict TTLs, geofence mandatory, autonomy gated on OK health.",
+  "fc_port": 14551,
+  "command_ttl_ms": 750,
+  "require_geofence": true,
+  "require_ok_health_to_start": true
+}

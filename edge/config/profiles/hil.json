@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "profile": "hil",
+  "description": "Hardware-in-the-loop: real FC over serial/UDP, edge stack on companion computer.",
+  "fc_port": 14551,
+  "command_ttl_ms": 1000,
+  "require_geofence": true
+}

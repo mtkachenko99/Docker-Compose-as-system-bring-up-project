@@ -3,9 +3,10 @@ services:
     # build: локальна збiрка для розробки та тестування ДЗ.
     # На реальнiй цiльовiй машинi вихiдного коду немає, тому
     # замiсть build: зазвичай використовується image: з готовим образом.
+    # Контекст — увесь каталог edge/, бо c2_service лiнкується з edge_core.
     build:
-      context: ./c2
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: c2/Dockerfile
     depends_on:
       auto_stub:
         condition: service_healthy
@@ -29,3 +30,14 @@ services:
     volumes:
       - ../qgc:/opt/route:ro
     network_mode: host
+
+  # Профiль replay: offline-демонстрацiя всього конвеєра (Mission Manager ->
+  # Event Bus -> C2 gate -> Recorder) без MAVSDK та мережi. Запуск:
+  #   docker compose --profile replay up edge_demo
+  edge_demo:
+    profiles: ["replay"]
+    build:
+      context: .
+      dockerfile: services/Dockerfile
+    volumes:
+      - ./logs:/var/log/c2

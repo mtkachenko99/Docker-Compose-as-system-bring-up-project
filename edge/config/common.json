@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "system_id": "edge-uav-001",
+  "log_level": "info",
+  "event_bus": {
+    "transport": "in_process",
+    "backpressure": "drop_oldest",
+    "queue_high_watermark": 1024
+  }
+}

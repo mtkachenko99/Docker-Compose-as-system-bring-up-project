@@ -1,5 +1,5 @@
 {
-    "name": "homework_12",
+    "name": "docker_compose_as_sys_bringup",
 
     "build": {
         "dockerfile": "DockerFile"
